@@ -30,44 +30,38 @@
 .topbar__facts li{display:inline-flex;align-items:center;gap:6px;margin:0;list-style:none;white-space:nowrap}
 .topbar__facts strong{font-weight:500;color:inherit}
 .topbar__facts i{color:#5b8a6b;font-size:11px}
-/* Right-hand group: Google rating | phone · email */
+/* Right-hand group: Google rating | email */
 .topbar__end{display:flex;align-items:center;gap:20px;flex:0 0 auto;margin-left:auto}
 .topbar__sep{display:block;width:1px;height:22px;background:#b5ae9f}
-.topbar__phone,.topbar__email{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;min-height:44px;white-space:nowrap}
-.topbar__phone{font-weight:600}
-.topbar__email{font-weight:400}
-.topbar__phone i,.topbar__email i{color:var(--tb-icon);font-size:14px}
-.topbar__phone:hover span,.topbar__email:hover span{text-decoration:underline;text-underline-offset:3px}
+.topbar__email{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;min-height:44px;font-weight:400;white-space:nowrap}
+.topbar__email i{color:var(--tb-icon);font-size:14px}
+.topbar__email:hover span{text-decoration:underline;text-underline-offset:3px}
 /* The full address only where there is room for it; "Email us" elsewhere */
 .topbar__email-address{display:none}
-@media (min-width:1440px){
+@media (min-width:1280px){
 .topbar__email-label{display:none}
 .topbar__email-address{display:inline}
 }
-@media (max-width:1199px){.topbar__facts li:nth-child(3){display:none}}
-@media (max-width:959px){.topbar__facts li:nth-child(2){display:none}}
+@media (max-width:1023px){.topbar__facts li:nth-child(3){display:none}}
 @media (max-width:767px){
 .topbar{font-size:12.5px}
 .topbar__inner{gap:12px}
 .topbar__facts{display:none}
 .topbar__end{gap:16px;margin:0 auto}
 }
-/* Phones: email, then phone, collapse to icons (their text stays available to screen readers) */
-@media (max-width:519px){
+/* Small phones: email collapses to its icon (the label stays available to screen readers) */
+@media (max-width:399px){
+.topbar__end{gap:12px}
 .topbar__email{width:44px;justify-content:center}
 .topbar__email i{font-size:16px}
 .topbar__email-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 }
-@media (max-width:419px){
-.topbar__end{gap:8px}
-.topbar__phone{width:44px;justify-content:center}
-.topbar__phone i{font-size:16px}
-.topbar__phone-number{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-}
 
 /* ---------- Main navigation (sticky): logo · centred menu · WhatsApp ---------- */
-.site-nav{--nav-h:76px;--nav-ink:#2e2c26;--nav-muted:#5c584d;--nav-accent:#fdc107;--nav-line:#ece6d6;--nav-wa:#15803d;--nav-wa-hover:#166534;position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--nav-line);font-family:Poppins,sans-serif;transition:box-shadow .2s ease}
+.site-nav{--nav-h:76px;--nav-ink:#2e2c26;--nav-muted:#5c584d;--nav-accent:#fdc107;--nav-line:#ece6d6;--nav-wa:#15803d;--nav-wa-hover:#166534;position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--nav-line);font-family:Poppins,sans-serif;transition:box-shadow .2s ease,transform .3s ease}
 .site-nav.is-scrolled{box-shadow:0 6px 18px rgba(46,44,38,.10)}
+/* Hidden while scrolling down, shown again on scroll up (js/main.js) */
+.site-nav.is-hidden{transform:translateY(-100%);box-shadow:none}
 .site-nav__inner{height:var(--nav-h);padding:0 clamp(16px,3.2vw,64px);display:flex;align-items:center;gap:24px}
 .site-nav .logo{margin:0;flex:0 1 auto;min-width:0;display:flex;align-items:center}
 .site-nav .logo a{display:block;border-radius:4px;line-height:0}
