@@ -6,7 +6,7 @@
 .skip-link{position:absolute;left:16px;top:-100px;z-index:100;padding:10px 16px;border-radius:6px;background:#fdc107;color:#2e2c26;font-family:Poppins,sans-serif;font-size:15px;font-weight:700;text-decoration:none}
 .skip-link:focus{top:8px;color:#2e2c26;outline:2px solid #2e2c26;outline-offset:2px}
 
-/* ---------- Top banner: reviews badge + arrival promises + email (quiet warm grey; scrolls away) ---------- */
+/* ---------- Top banner: arrival promises · Google rating | phone · email (quiet warm grey; scrolls away) ---------- */
 .topbar{--tb-bg:#f5f3ee;--tb-ink:#2e2c26;--tb-muted:#5c584d;--tb-icon:#7a7568;--tb-star:#f2b400;--tb-line:#e3ded2;background:var(--tb-bg);color:var(--tb-muted);border-bottom:1px solid var(--tb-line);font-family:Poppins,sans-serif;font-size:13px;line-height:1.3}
 .topbar__inner{min-height:44px;padding:0 clamp(16px,3.2vw,64px);display:flex;align-items:center;gap:24px}
 .topbar a{color:var(--tb-ink);text-decoration:none}
@@ -24,27 +24,45 @@
 .topbar__on{font-size:12.5px;font-weight:500;color:var(--tb-muted)}
 /* Official Google wordmark (images/google-logo.svg); nudged down so its letters sit on the text baseline (the "g" descender takes the bottom quarter) */
 .gword{display:block;width:auto;height:18px;margin-top:4px}
-.topbar__facts{display:flex;align-items:center;gap:20px;min-width:0;margin:0;padding:0;list-style:none}
-.topbar__facts li{display:inline-flex;align-items:center;gap:7px;margin:0;list-style:none;white-space:nowrap}
-.topbar__facts i{color:var(--tb-icon);font-size:11px}
-/* Right-hand group: Google rating | Email us */
-.topbar__end{display:flex;align-items:center;gap:16px;flex:0 0 auto;margin-left:auto}
-.topbar__sep{display:block;width:1px;height:20px;background:#d6d0c2}
-.topbar__email{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;min-height:44px;font-weight:600;white-space:nowrap}
-.topbar__email i{color:var(--tb-icon);font-size:14px}
-.topbar__email:hover .topbar__email-label{text-decoration:underline;text-underline-offset:3px}
-@media (max-width:959px){.topbar__facts li:nth-child(3){display:none}}
+/* Arrival promises: quiet supporting text. Muted grey (about 7.6:1 on the banner, still above WCAG AA),
+   key words only slightly heavier, small soft-green ticks. */
+.topbar__facts{display:flex;align-items:center;gap:22px;min-width:0;margin:0;padding:0;color:#55524a;list-style:none}
+.topbar__facts li{display:inline-flex;align-items:center;gap:6px;margin:0;list-style:none;white-space:nowrap}
+.topbar__facts strong{font-weight:500;color:inherit}
+.topbar__facts i{color:#5b8a6b;font-size:11px}
+/* Right-hand group: Google rating | phone · email */
+.topbar__end{display:flex;align-items:center;gap:20px;flex:0 0 auto;margin-left:auto}
+.topbar__sep{display:block;width:1px;height:22px;background:#b5ae9f}
+.topbar__phone,.topbar__email{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;min-height:44px;white-space:nowrap}
+.topbar__phone{font-weight:600}
+.topbar__email{font-weight:400}
+.topbar__phone i,.topbar__email i{color:var(--tb-icon);font-size:14px}
+.topbar__phone:hover span,.topbar__email:hover span{text-decoration:underline;text-underline-offset:3px}
+/* The full address only where there is room for it; "Email us" elsewhere */
+.topbar__email-address{display:none}
+@media (min-width:1440px){
+.topbar__email-label{display:none}
+.topbar__email-address{display:inline}
+}
+@media (max-width:1199px){.topbar__facts li:nth-child(3){display:none}}
+@media (max-width:959px){.topbar__facts li:nth-child(2){display:none}}
 @media (max-width:767px){
 .topbar{font-size:12.5px}
 .topbar__inner{gap:12px}
 .topbar__facts{display:none}
-.topbar__end{margin:0 auto}
+.topbar__end{gap:16px;margin:0 auto}
 }
-@media (max-width:399px){
-.topbar__end{gap:10px}
+/* Phones: email, then phone, collapse to icons (their text stays available to screen readers) */
+@media (max-width:519px){
 .topbar__email{width:44px;justify-content:center}
 .topbar__email i{font-size:16px}
 .topbar__email-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+@media (max-width:419px){
+.topbar__end{gap:8px}
+.topbar__phone{width:44px;justify-content:center}
+.topbar__phone i{font-size:16px}
+.topbar__phone-number{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 }
 
 /* ---------- Main navigation (sticky): logo · centred menu · WhatsApp ---------- */
@@ -61,14 +79,13 @@
 .site-nav__link:hover,.site-nav__link[aria-current=page]{color:var(--nav-ink)}
 .site-nav__link:hover::after,.site-nav__link[aria-current=page]::after{transform:scaleX(1)}
 .site-nav__link[aria-current=page]{font-weight:700}
-/* WhatsApp: the header's one action, with the number visible */
-.site-nav__wa{display:inline-flex;align-items:center;gap:10px;flex:0 0 auto;min-height:48px;padding:0 22px 0 16px;border-radius:999px;background:var(--nav-wa);color:#fff;text-decoration:none;white-space:nowrap;box-shadow:0 2px 8px rgba(21,128,61,.25);transition:background-color .2s ease,box-shadow .2s ease,transform .2s ease}
-.site-nav__wa:hover{background:var(--nav-wa-hover);color:#fff;box-shadow:0 4px 14px rgba(21,128,61,.30)}
+/* WhatsApp: outlined button; border, icon and text share one green (#15803d, 5:1 on white) */
+.site-nav__wa{display:inline-flex;align-items:center;gap:10px;flex:0 0 auto;min-height:46px;padding:0 22px 0 16px;border:1.5px solid var(--nav-wa);border-radius:999px;background:transparent;color:var(--nav-wa);text-decoration:none;white-space:nowrap;transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .2s ease}
+.site-nav__wa:hover{background:#ecf7f0;border-color:var(--nav-wa-hover);color:var(--nav-wa-hover)}
 .site-nav__wa:active{transform:translateY(1px)}
-.site-nav__wa i{font-size:24px;line-height:1}
+.site-nav__wa i{font-size:23px;line-height:1;color:currentColor}
 .site-nav__wa-label{font-size:15px;font-weight:700;letter-spacing:.01em}
-.site-nav__wa-short{display:none;font-size:14px;font-weight:700}
-.site-nav__toggle{display:none;flex:0 0 auto;width:44px;height:44px;padding:0;border:1px solid var(--nav-line);border-radius:10px;background:#fff;cursor:pointer;align-items:center;justify-content:center;transition:border-color .2s ease,background-color .2s ease}
+.site-nav__wa-short{display:none;font-size:14px;font-weight:700}.site-nav__toggle{display:none;flex:0 0 auto;width:44px;height:44px;padding:0;border:1px solid var(--nav-line);border-radius:10px;background:#fff;cursor:pointer;align-items:center;justify-content:center;transition:border-color .2s ease,background-color .2s ease}
 .site-nav__toggle:hover{border-color:var(--nav-accent);background:#fffaeb}
 .site-nav__toggle-bars{position:relative;display:block;width:20px;height:2px;border-radius:2px;background:var(--nav-ink);transition:background-color .2s ease}
 .site-nav__toggle-bars::before,.site-nav__toggle-bars::after{content:"";position:absolute;left:0;width:20px;height:2px;border-radius:2px;background:var(--nav-ink);transition:transform .25s ease}
