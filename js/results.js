@@ -7,68 +7,24 @@ window.addEventListener('load', () => {
     document.getElementById("location").value = location;
 
 
-    if (number< 3) {
-        a = "images/standard-car.webp";
-      } else if ( number <= 4 & number >= 3 ) {
-        a = "images/suv-estate-car.webp";
-      } else if (number <= 6 & number >= 5) {
-        a = "images/family-minivan.webp";
-      } 
-      else if (number <= 8 & number >= 7) {
-        a = "images/standard-minivan.webp";
-      }
-      else if (number <= 10 & number >= 9) {
-        a = "images/executive-minivan.webp";
-      }
-       else {
-        a = "images/coaster-bus.webp";
-      }
+    // Passenger count from the quote form; the "+10" option means more than 10.
+    const passengers = number === '+10' ? 11 : (parseInt(number, 10) || 1);
 
-  
-      
-      if (number< 4) 
-      {
-        b = "Discounted Price: €35 ";
-      }  else if ( number == 4  )
-      {
-        b = "Discounted Price: €50 ";
-      }
-      else if ( number <= 6 & number >= 5 )
-      {
-        b = "Discounted Price: €60 ";
-      } 
-      else if (number <= 10 & number >= 7) 
-      {
-        b = "Discounted Price: €60";
-      
-      }
-      else {
-        b = "Discounted Price: €60";
-      }
-      
-      
-      
-      
+    // One-way price per vehicle by group size (owner-confirmed 2026-11-21).
+    // "price" already includes the €5 first-transfer discount; the normal rate is €5 more.
+    const vehicles = [
+      { maxPassengers: 2,        image: "images/standard-car.webp",      price: 35 },
+      { maxPassengers: 4,        image: "images/suv-estate-car.webp",    price: 50 },
+      { maxPassengers: 6,        image: "images/family-minivan.webp",    price: 55 },
+      { maxPassengers: 8,        image: "images/standard-minivan.webp",  price: 60 },
+      { maxPassengers: 10,       image: "images/executive-minivan.webp", price: 65 },
+      { maxPassengers: Infinity, image: "images/coaster-bus.webp",       price: 150 }
+    ];
+    const vehicle = vehicles.find(v => passengers <= v.maxPassengers);
 
-      if (number<= 3)
-      {
-        c = "€40";
-      } 
-      else if ( number > 3 & number <= 4 )
-      {
-          c = "€55";
-      }
-      else if ( number <= 6 & number >= 5 )
-      {
-        c = "€65";
-      }
-      else if ( number <= 10 & number >= 7 ) 
-      {
-        c = "€65";
-      }  
-      else {
-        c = "€65";
-      }
+    const a = vehicle.image;
+    const b = "Discounted Price: €" + vehicle.price;
+    const c = "€" + (vehicle.price + 5);
 
 
 

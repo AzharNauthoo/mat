@@ -10,11 +10,23 @@ RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} !^www\.mauritiusairport-transfers\.com$ [NC]
 RewriteRule ^ https://www.mauritiusairport-transfers.com%{REQUEST_URI} [L,R=301]
 
+#0b) The homepage has one address: /index, /index.html and /index/ -> /
+#    THE_REQUEST (what the visitor typed) keeps this from looping on the
+#    server's own internal / -> index.html lookup.
+RewriteCond %{THE_REQUEST} \s/+index(\.html)?/?[?\s] [NC]
+RewriteRule ^index(\.html)?/?$ / [L,R=301]
+
 #1) redirect file.html to file
 RewriteCond %{THE_REQUEST} /([^.]+).html [NC]
 RewriteRule .+ /%1 [L,R=301]
-#2) rewrite /file to file.html
+
+#1b) A trailing slash on a page -> the clean URL (/about-us/ -> /about-us).
+#    Real folders (images/, css/, js/) are left alone.
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/$ /$1 [L,R=301]
+
+#2) rewrite /file to file.html (pages live at the root: no slashes or dots)
  RewriteCond %{REQUEST_FILENAME}.html -f
- RewriteRule (.*)/?$ /$1.html [L]
+ RewriteRule ^([^./]+)$ /$1.html [L]
 
 Header set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
