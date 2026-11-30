@@ -18,15 +18,30 @@
 <link rel="manifest" href="/site.webmanifest">
     <link rel="stylesheet" href="css/styles.css"/>
     <title>Thank You - Mauritius Airport Transfers</title>
-    <!-- Global site tag (gtag.js) - Google Ads: 10889922554 -->
+    <!-- Google tag (gtag.js), loaded once for Google Analytics and Google Ads. consent.js must stay before it. -->
 <script src="js/consent.js"></script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-10889922554"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VWX0X4N0EZ"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 
+  gtag('config', 'G-VWX0X4N0EZ');
   gtag('config', 'AW-10889922554');
+</script>
+<!-- Lead conversion: fires only after a quote form was really sent (js/email.js sets the flag),
+     once per lead. A refresh or a direct visit to this page is not counted. -->
+<script>
+  (function () {
+    var leadId = null;
+    try {
+      leadId = sessionStorage.getItem('mat_lead_id');
+      sessionStorage.removeItem('mat_lead_id');
+    } catch (e) { /* storage blocked: nothing to count */ }
+    if (!leadId) return;
+    gtag('event', 'conversion', {'send_to': 'AW-10889922554/7D_GCJu1kr0DEPqP3Mgo', 'transaction_id': leadId});
+    gtag('event', 'generate_lead', {'lead_source': 'quote_form'});
+  })();
 </script>
 </head>
 <body >
@@ -47,10 +62,10 @@
           
             
                <ul class="nav-links">
-                <li ><a title="Taxi Service In Mauritius" href="taxi-service.html">TAXI SERVICE</a></li>
-                <li ><a title="Book A Luxury Transfer In Mauritius" href="luxurytransfer.html">LUXURY TRANSFER</a></li>
-                <li ><a title="About Us Page" href="about-us.html">ABOUT US</a></li>
-                <li ><a title="Reviews Page" href="review-us.html">REVIEWS</a></li>
+                <li ><a title="Taxi Service In Mauritius" href="taxi-service.html">Taxi service</a></li>
+                <li ><a title="Book A Luxury Transfer In Mauritius" href="luxurytransfer.html">Luxury transfer</a></li>
+                <li ><a title="About Us Page" href="about-us.html">About us</a></li>
+                <li ><a title="Reviews Page" href="review-us.html">Reviews</a></li>
                 
 
                 
@@ -97,7 +112,7 @@
 
     <section class="faq ">
        
-        <h2>FREQUENTLY ASKED QUESTIONS</h2>
+        <h2>Frequently asked questions</h2>
         <div id="faqs">
             <div class="row pads">
                 <div class="col-md-6">
@@ -154,4 +169,4 @@
 <script src="js/main.js"></script>
 
 </body>
-</html>
+</html>

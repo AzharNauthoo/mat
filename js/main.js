@@ -24,3 +24,24 @@ updateFooterYear();
 
 
 
+// Contact taps (WhatsApp, phone, email) sent to Google Analytics as events.
+// Mark whatsapp_click and phone_click as key events in GA4, then import them
+// into Google Ads as conversions. Consent Mode (consent.js) still applies.
+const trackContactClicks = () => {
+    document.addEventListener('click', (event) => {
+        const link = event.target.closest('a[href]');
+        if (!link || typeof gtag !== 'function') return;
+        const href = link.getAttribute('href');
+        let name = null;
+        if (/wa\.me|api\.whatsapp\.com|whatsapp:/i.test(href)) name = 'whatsapp_click';
+        else if (/^tel:/i.test(href)) name = 'phone_click';
+        else if (/^mailto:/i.test(href)) name = 'email_click';
+        if (!name) return;
+        gtag('event', name, {
+            'link_location': window.location.pathname,
+            'transport_type': 'beacon'
+        });
+    });
+};
+
+trackContactClicks();
