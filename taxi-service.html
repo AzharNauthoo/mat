@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="manifest" href="/site.webmanifest">
    <link rel="stylesheet" href="css/styles.css"/>
-    <title>Taxi service in Mauritius, airport to hotel - Mauritius Airport Transfers</title>
+    <title>Mauritius Airport Taxi to Your Hotel – Private, from €35</title>
     <!-- Google tag (gtag.js), loaded once for Google Analytics and Google Ads. consent.js must stay before it. -->
 <script src="js/consent.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-VWX0X4N0EZ"></script>
@@ -28,13 +28,42 @@
   gtag('config', 'G-VWX0X4N0EZ');
   gtag('config', 'AW-10889922554');
 </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "TaxiService",
+          "@id": "https://www.mauritiusairport-transfers.com/taxi-service#service",
+          "name": "Private taxi from Mauritius airport to your hotel",
+          "serviceType": "Airport taxi",
+          "description": "Private taxi from SSR International Airport to hotels across Mauritius, from €35 per vehicle. Pay the driver in cash after the ride, up to 90 minutes of free waiting time, no late-night surcharge.",
+          "provider": { "@id": "https://www.mauritiusairport-transfers.com/#organization" },
+          "areaServed": { "@type": "Country", "name": "Mauritius" },
+          "offers": {
+            "@type": "Offer",
+            "price": "35",
+            "priceCurrency": "EUR",
+            "description": "From €35 per vehicle, one way, 1–2 passengers in a standard car"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.mauritiusairport-transfers.com/" },
+            { "@type": "ListItem", "position": 2, "name": "Mauritius Taxi Service", "item": "https://www.mauritiusairport-transfers.com/taxi-service" }
+          ]
+        }
+      ]
+    }
+    </script>
 </head>
 <body>
     <div id="promotext">
         <i>Mauritius Airport Transfers & Taxis From The Airport to all over Mauritius</i>
         <div id="promoinfo">  
             <strong>Contact +230 5826 4642</strong>
-            <a href="mailto:alan@mauritiusairport-transfers.com&subject=Transfer quote" title="Email - Click to send us an email"  class="mail">Email</a>
+            <a href="mailto:alan@mauritiusairport-transfers.com?subject=Transfer%20quote" title="Email - Click to send us an email"  class="mail">Email</a>
         </div>  
     </div>
 
@@ -46,10 +75,10 @@
           
             
                <ul class="nav-links">
-                <li ><a title="Taxi Service In Mauritius" href="taxi-service.html">Taxi service</a></li>
-                <li ><a title="Book A Luxury Transfer In Mauritius" href="luxurytransfer.html">Luxury transfer</a></li>
-                <li ><a title="About Us Page" href="about-us.html">About us</a></li>
-                <li ><a title="Reviews Page" href="review-us.html">Reviews</a></li>
+                <li ><a title="Taxi Service In Mauritius" href="/taxi-service">Taxi service</a></li>
+                <li ><a title="Book A Luxury Transfer In Mauritius" href="/luxurytransfer">Luxury transfer</a></li>
+                <li ><a title="About Us Page" href="/about-us">About us</a></li>
+                <li ><a title="Reviews Page" href="/review-us">Reviews</a></li>
                 
 
                 
@@ -75,7 +104,8 @@
               <li class="breadcrumb-item active heloo" aria-current="page">Mauritius Taxi Service</li>
             </ol>
           </div>
-    <h1 style="text-align: center; margin-top:15px;" id="main-tag">Book a<strong class="main-title"> quick and affordable </strong>taxi in Mauritius</h1>
+    <h1 style="text-align: center; margin-top:15px;" id="main-tag">Private <strong class="main-title">Mauritius airport taxi</strong> to your hotel</h1>
+    <p class="answer-line">A private taxi from SSR Airport costs <strong>from €35 per vehicle</strong> (1–2 passengers). Your driver waits with a name sign, and you pay in cash after the ride.</p>
 
         <section id="main-container" class="mainest">
 
@@ -83,15 +113,15 @@
             <div  class="row" id="container-main">
        
                <div id="sectionBest" class="col-md-7 ">
-            <h3 style="text-align: left;" id="main-title-tag">No Waiting And Pay Only<strong> AFTER</strong> The Ride</h3>
+            <h2 style="text-align: left;" id="main-title-tag">No waiting, and you pay only<strong> after</strong> the ride</h2>
                    
                    <ul id="advantages">
                     
                         
-                       <li><i class="fa-solid fa-check"></i></i> Affordable Taxi Prices</li>
-                       <li><i class="fa-solid fa-check"></i> Fast And Easy To Book - Just fill in the form</li>
-                       <li><i class="fa-solid fa-check"></i> Zero Stress & Zero Waiting</li>
-                       <li><i class="fa-solid fa-check"></i> Professional drivers And Insured Vehicles</li>
+                       <li><i class="fa-solid fa-check"></i> Fixed price per vehicle, from €35</li>
+                       <li><i class="fa-solid fa-check"></i> Up to 90 minutes of free waiting time</li>
+                       <li><i class="fa-solid fa-check"></i> No late-night surcharge and free cancellation</li>
+                       <li><i class="fa-solid fa-check"></i> Professional drivers and fully insured vehicles</li>
 
                    </ul>
                    <figure>
@@ -162,7 +192,7 @@
      
                     <button type="button" class="btn btn-primary btns" id="submitBtn" onclick="sendMailTransfer()"><span id="btnText">Request a free quote &gt;</span></button>
      
-                   <div><span><i class="fa-solid fa-lock"></i>&nbsp;We do not share your info.&nbsp;<a href="privacy-policy.html" title="Privacy policy">Privacy policy</a></span></div> 
+                   <div><span><i class="fa-solid fa-lock"></i>&nbsp;We do not share your info.&nbsp;<a href="/privacy-policy" title="Privacy policy">Privacy policy</a></span></div> 
      
                 </form>
                 <div><p id="errorMsg"></p></div>
@@ -174,6 +204,38 @@
 
 <br>
 <br>
+
+<section class="prices">
+    <div class="taxi-prices">
+        <h2>Mauritius airport taxi prices</h2>
+        <p>Prices are per vehicle, one way, so you pay the same whether 1 or 2 people travel in a standard car. A return trip is priced as two one-way transfers.</p>
+        <table class="styled-table">
+            <tr><th>Vehicle</th><th>Passengers</th><th>From (€)</th></tr>
+            <tr><td>Standard car</td><td>1–2</td><td>35</td></tr>
+            <tr><td>SUV / estate car</td><td>3–4</td><td>50</td></tr>
+            <tr><td>Family minivan</td><td>5–6</td><td>55</td></tr>
+            <tr><td>Standard van</td><td>7–8</td><td>60</td></tr>
+            <tr><td>Executive van</td><td>9–10</td><td>65</td></tr>
+            <tr><td>Coach</td><td>11–18</td><td>150</td></tr>
+            <tr><td>Luxury car (Mercedes-Benz S-Class, BMW 7 Series)</td><td>1–3</td><td>179</td></tr>
+        </table>
+        <p>The exact price depends on your destination and group size. See the <a href="/">zone prices on our homepage</a> or <a href="#sectionForms">request a free quote</a>.</p>
+        <p><strong>Typical drive times from the airport:</strong> Le Morne about 45 minutes, Belle Mare about 1 hour, Flic en Flac about 1 hour, Grand Baie about 1 hour 30 minutes.</p>
+
+        <h2>What's included in every taxi transfer</h2>
+        <ul class="included-list">
+            <li>A private vehicle for your group only, never shared</li>
+            <li>Your driver waiting at the exit of the arrival hall with a name sign</li>
+            <li>Flight monitoring and up to 90 minutes of free waiting time</li>
+            <li>No late-night surcharge, whatever time you land</li>
+            <li>Nothing to pay in advance: pay in cash after the ride, in euros, pounds or rupees</li>
+            <li>Free cancellation, and your first baby seat free (extra seats €10)</li>
+        </ul>
+
+        <h2>Airport taxi rank or pre-booked taxi?</h2>
+        <p>You can take a taxi from the official taxi counter at SSR Airport when you land. Booking ahead means your price is agreed before you travel, your driver is already waiting when you come out, and you don't need to queue or negotiate after a long flight. With us, nothing is paid until you reach your hotel.</p>
+    </div>
+</section>
 
 <section class="google-reviews">
     <p><a href="https://share.google/QTIu397x70DcwGtwn" target="_blank" rel="noopener" title="Our reviews on Google"><i class="fa-brands fa-google"></i>See our reviews on Google</a></p>
@@ -211,7 +273,7 @@
                         <strong>What happens if I do not receive a receipt by mail ?</strong><br>
                         <p>These receipts are electronically generated and sent.<br> First thing, check your spam folder. 
                             <br>  If you cannot find it, try entering your details again in the quote form.
-                            <br>  You can also contact us directly on <a href="https://api.whatsapp.com/send?phone=23058264642&text=%5BMauritius%20Airport%20Transfers%20enquiry%5D%3A%20%0AHello%2C%20I%20would%20like%20to%20enquire%20about%20an%20airport%20transfer.%20">whatsapp</a>, <a href="mailto:alan@mauritiusairport-transfers.com &subject=Transfer quote">e-mail</a> or phone. We will sort out your issue immediately</p>
+                            <br>  You can also contact us directly on <a href="https://api.whatsapp.com/send?phone=23058264642&text=%5BMauritius%20Airport%20Transfers%20enquiry%5D%3A%20%0AHello%2C%20I%20would%20like%20to%20enquire%20about%20an%20airport%20transfer.%20">whatsapp</a>, <a href="mailto:alan@mauritiusairport-transfers.com?subject=Transfer%20quote">e-mail</a> or phone. We will sort out your issue immediately</p>
                     </div>
                     <div class="col-md-6">
                         <strong>Can I pay with my credit card ?</strong><br>
@@ -219,7 +281,7 @@
                     </div>
                     <div class="col-md-6">
                         <strong>How to pay for the transfer?</strong><br>
-                        <p>After you get at your location, you will pay your driver in cash. You can pay in dollars/ euros/ pounds/ mur. If you schedule numerous excursions with us, we advise you just pay the percentage of the price that applies to the tour you take. </p>
+                        <p>After you get to your destination, you will pay your driver in cash. You can pay in pounds, euros, dollars or Mauritian rupees. If you schedule numerous excursions with us, we advise you just pay the percentage of the price that applies to the tour you take. </p>
                     </div>
                     <div class="col-md-6">
                         <strong>What additional services do you offer?</strong><br>
@@ -233,8 +295,8 @@
     <footer>
         <div class="footer">
             <p> <strong>© <span class="js-year">2026</span> - MAURITIUS AIRPORT TRANSFERS LTD</strong></p>
-            <a href="termsandconditions.html" title="Terms and conditions page">Terms and Conditions</a>
-            <a id="privacy" href="privacy-policy.html" title="Privacy policy page">Privacy Policy</a>
+            <a href="/termsandconditions" title="Terms and conditions page">Terms and Conditions</a>
+            <a id="privacy" href="/privacy-policy" title="Privacy policy page">Privacy Policy</a>
               <div class="social-media">
                   <a  title="Facebook Page" href="https://www.facebook.com/mauritiusairporttransfers"> <i class="fa-brands fa-facebook"></i></a>
                   <a  title="Instagram Page"  href="https://www.instagram.com/taxiairportmauritius/"> <i class="fa-brands fa-instagram"></i></a>
@@ -254,4 +316,4 @@
     <script src="js/email.js"></script>
 
 </body>
-</html>
+</html>
